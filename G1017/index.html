@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07131c">
+  <title>G1017 — The Tidelight Array</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="G1017 home"><span class="mark">G</span><span>FIELD NOTES <b>1017</b></span></a>
+      <div class="top-meta"><span class="live-dot"></span> EASTERN RELAY / SECTOR 04 <span class="meta-sep">·</span> TIDE WINDOW OPEN</div>
+      <div class="edition">EXPEDITION <span>NO. 07</span></div>
+    </header>
+
+    <section class="intro">
+      <div class="eyebrow"><span>FIELD STUDY 04</span><i></i><span>COASTAL POWER NETWORK</span></div>
+      <h1>The <em>Tidelight</em> Array</h1>
+      <p>Three mirrors. One safe passage home.</p>
+    </section>
+
+    <section class="game-frame" aria-label="The Tidelight Array adventure game">
+      <div class="game-topline">
+        <div class="mission"><span class="mission-tag">MISSION</span><span id="missionText">Align the horizon mirrors</span></div>
+        <div class="progress" aria-label="Mirror alignment progress">
+          <span class="progress-label">ARRAY</span>
+          <span class="pip" id="pip0"></span><span class="pip" id="pip1"></span><span class="pip" id="pip2"></span>
+        </div>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="game" width="960" height="540" aria-label="Game scene. Use arrow keys or A and D to move, space to jump, and E to interact."></canvas>
+        <div class="start-screen" id="startScreen">
+          <div class="start-card">
+            <div class="card-symbol" aria-hidden="true"><span></span><i></i></div>
+            <div class="card-kicker">LOW TIDE, HIGH VOLTAGE</div>
+            <h2>Find the<br><em>clear line.</em></h2>
+            <p>Cross the relay trenches. Tune each mirror to the horizon, then chart a lane through the moving shoals.</p>
+            <button id="startButton" type="button">Begin expedition <span aria-hidden="true">↗</span></button>
+            <div class="start-note">A QUIET COAST IS NEVER A SAFE COAST</div>
+          </div>
+        </div>
+        <div class="toast" id="toast" aria-live="polite"></div>
+        <div class="game-status" id="gameStatus"><span class="status-pulse"></span><span id="statusText">STANDBY</span></div>
+      </div>
+      <div class="game-bottomline">
+        <div class="controls"><span class="key">←</span><span class="key">→</span><span class="control-copy">MOVE</span><span class="key space-key">SPACE</span><span class="control-copy">JUMP</span><span class="key">E</span><span class="control-copy">TUNE / CHART</span></div>
+        <div class="field-readout"><span>WIND</span><b id="windReadout">CALM</b><i></i><span>VOLTAGE</span><b class="voltage-read">LIVE</b></div>
+      </div>
+    </section>
+
+    <footer><span>G1017 <b>·</b> TIDELIGHT ARRAY</span><span>THE SHORE REMEMBERS EVERY CURRENT</span><span>FIELD LOG <b>04 / 17</b></span></footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
