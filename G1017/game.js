@@ -5,6 +5,7 @@
   const ctx = canvas.getContext("2d");
   const startScreen = document.getElementById("startScreen");
   const startButton = document.getElementById("startButton");
+  const retryButton = document.getElementById("retryButton");
   const missionText = document.getElementById("missionText");
   const statusText = document.getElementById("statusText");
   const toast = document.getElementById("toast");
@@ -189,6 +190,49 @@
     const mirror = mirrors[activeMirror];
     mirror.angle = Math.max(0, Math.min(359, mirror.angle + direction * 3));
     return true;
+  }
+
+  function pointerPosition(event) {
+    const bounds = canvas.getBoundingClientRect();
+    if (!bounds.width || !bounds.height) return null;
+    return {
+      x: Math.max(0, Math.min(W, (event.clientX - bounds.left) * W / bounds.width)),
+      y: Math.max(0, Math.min(H, (event.clientY - bounds.top) * H / bounds.height))
+    };
+  }
+
+  function onPointerDown(event) {
+    const point = pointerPosition(event);
+    if (!point || !running || won) return;
+
+    if (charting) {
+      const lane = Math.floor((point.y - 147) / 54);
+      if (lane >= 0 && lane < 3) {
+        chartLane = lane;
+        interact();
+      }
+      return;
+    }
+
+    if (activeMirror >= 0) {
+      const mirror = mirrors[activeMirror];
+      if (Math.abs(point.x - mirror.x) < 16) interact();
+      else tune(point.x < mirror.x ? -1 : 1);
+      return;
+    }
+
+    const clickedMirror = mirrors.findIndex(mirror =>
+      !mirror.aligned &&
+      Math.abs(point.x - mirror.x) < 30 &&
+      point.y > mirror.y - 84 && point.y < mirror.y + 8
+    );
+    if (clickedMirror >= 0) {
+      if (near(mirrors[clickedMirror].x, mirrors[clickedMirror].y - 20, 90)) interact();
+      else showToast("MOVE CLOSER TO THE MIRROR ASSEMBLY");
+      return;
+    }
+
+    if (allMirrorsAligned() && point.x > 820 && point.y > 270 && point.y < 390) interact();
   }
 
   function onKeyDown(event) {
@@ -666,6 +710,8 @@
   }
 
   startButton.addEventListener("click", startGame);
+  retryButton.addEventListener("click", startGame);
+  canvas.addEventListener("pointerdown", onPointerDown);
   window.addEventListener("keydown", event => {
     if (won && event.key === "Enter") {
       startGame();

@@ -30,7 +30,7 @@
         </div>
       </div>
       <div class="canvas-wrap">
-        <canvas id="game" width="960" height="540" aria-label="Game scene. Use arrow keys or A and D to move, space to jump, and E to interact."></canvas>
+        <canvas id="game" width="960" height="540" tabindex="0" aria-label="Game scene. Use arrow keys or A and D to move, space to jump, E to interact, or click a nearby assembly to tune it."></canvas>
         <div class="start-screen" id="startScreen">
           <div class="start-card">
             <div class="card-symbol" aria-hidden="true"><span></span><i></i></div>
@@ -45,8 +45,9 @@
         <div class="game-status" id="gameStatus"><span class="status-pulse"></span><span id="statusText">STANDBY</span></div>
       </div>
       <div class="game-bottomline">
-        <div class="controls"><span class="key">←</span><span class="key">→</span><span class="control-copy">MOVE</span><span class="key space-key">SPACE</span><span class="control-copy">JUMP</span><span class="key">E</span><span class="control-copy">TUNE / CHART</span></div>
+        <div class="controls"><span class="key">←</span><span class="key">→</span><span class="control-copy">MOVE</span><span class="key space-key">SPACE</span><span class="control-copy">JUMP</span><span class="key">E</span><span class="control-copy">TUNE / CHART</span><span class="pointer-hint">CLICK TO TUNE / SELECT</span></div>
         <div class="field-readout"><span>WIND</span><b id="windReadout">CALM</b><i></i><span>VOLTAGE</span><b class="voltage-read">LIVE</b></div>
+        <button class="retry-button" id="retryButton" type="button" aria-label="Retry expedition">↻ <span>Retry</span></button>
       </div>
     </section>
 
